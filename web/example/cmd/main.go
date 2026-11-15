@@ -12,9 +12,17 @@ func main() {
 	mux := http.NewServeMux()
 
 	pageHome := middlewares.Chain(middlewares.NoCache)
+	lang := language.NewLanguage("lab/languages", "pt")
 
-	mux.Handle("GET /{lang}", pageHome(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		lang := language.NewLanguage("lab/languages", "pt")
+	mux.Handle("GET /favicon.ico/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		http.Redirect(w, r, "/"+lang.DefaultLanguage+"/", 301)
+	}))
+
+	mux.Handle("GET /", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		http.Redirect(w, r, "/"+lang.DefaultLanguage+"/", 301)
+	}))
+
+	mux.Handle("GET /{lang}/", pageHome(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 
 		currentLanguage := r.PathValue("lang")
 

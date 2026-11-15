@@ -15,12 +15,14 @@ type Language struct {
 	Paths           []string
 }
 
+var DefaultPaths = []string{"pt", "en", "es"}
+
 func NewLanguage(pathLocale string, defaultLanguage string) Language {
 	language := Language{
 		pathLocale:      pathLocale,
 		localeCache:     make(map[string]map[string]string),
 		DefaultLanguage: defaultLanguage,
-		Paths:           []string{"pt", "en", "es"},
+		Paths:           DefaultPaths,
 	}
 	language.injectLocaleCache()
 	return language
