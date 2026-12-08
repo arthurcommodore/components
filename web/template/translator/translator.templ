@@ -5,6 +5,9 @@ import "github.com/arthurcommodore/components/language"
 templ TranslatorButton(l language.Language) {
 	<div class="containerLanguage">
 		<script>
+			document.addEventListener("DOMContentLoaded", () => {
+			  document.querySelector("button span").innerHTML =  window.location.pathname.split("/")[1];
+			})
 
 			function toggleLanguage(button) {
               const dropdown = document.querySelector(".dropdown");
@@ -14,12 +17,6 @@ templ TranslatorButton(l language.Language) {
                 return;
               }
               dropdown.style.display = "block";
-			}
-
-			function selectLanguage(li) {
-              const dropdown = document.querySelector(".dropdown");
-
-              dropdown.style.display = "none";
 			}
 
 			document.addEventListener("click", (event) => {
@@ -163,7 +160,7 @@ templ TranslatorButton(l language.Language) {
 				></path>
 				<path d="M2 12h20"></path>
 			</svg>
-			<span>{ l.DefaultLanguage }</span>
+			<span></span>
 		</button>
 		<div class="dropdown">
 			<ul>
